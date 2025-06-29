@@ -5,7 +5,7 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
   const formData = new FormData(form);
   const message = formData.get("message").trim();
 
-  if (message.length < 50) {
+  if (message.length < 10) {
     document.getElementById("messageError").style.display = "block";
     return;
   } else {
