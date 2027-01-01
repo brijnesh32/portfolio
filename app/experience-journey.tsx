@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { preload } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,6 +15,12 @@ const portraitDescriptions = [
   "Pixel-art avatar with a clean-shaven face",
   "The same pixel-art avatar with a moustache",
   "The same pixel-art avatar with a moustache and beard",
+];
+
+const journeyBackgrounds = [
+  "/journey-analytics.webp",
+  "/journey-logistics.webp",
+  "/journey-education.webp",
 ];
 
 function InternshipDetails({ job }: { job: Internship }) {
@@ -35,7 +42,7 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
   const triggerRef = useRef<ScrollTrigger>(null);
   const [activeChapter, setActiveChapter] = useState<number | null>(null);
   const chapterCount = jobs.length;
-  preload("/journey-scenes.webp", { as: "image" });
+  journeyBackgrounds.forEach((background) => preload(background, { as: "image" }));
   preload("/journey-portraits.webp", { as: "image" });
   preload("/avatar.webp", { as: "image" });
 
@@ -58,7 +65,7 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
       const { draw, dispose } = createJourneyRenderer(stage, chapterCount, reducedMotion, setActiveChapter);
       draw(frame.progress);
 
-      // The cards lean toward the mouse, and what is printed on them shifts in depth.
+      // The portrait frames lean toward the mouse.
       const tilt = (x: number, y: number) => gsap.to(stage, { "--tilt-x": x, "--tilt-y": y, duration: 0.6, ease: "power3.out", overwrite: "auto" });
       const lean = (event: PointerEvent) => {
         if (reducedMotion || event.pointerType !== "mouse") return;
@@ -79,7 +86,8 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
           start: () => `top ${getComputedStyle(stage).getPropertyValue("--header-height").trim()}`,
           end: () => `+=${Math.round(window.innerHeight * (chapterCount + 1) * (reducedMotion ? 1 : 1.8) - stage.offsetHeight)}`,
           pin: true,
-          scrub: reducedMotion ? true : 0.15,
+          scrub: reducedMotion ? true : 0.24,
+          anticipatePin: reducedMotion ? 0 : 1,
           refreshPriority: -1, // measured after the workshop pin above it has added its scroll space
         },
       });
@@ -120,6 +128,12 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
   return (
     <div className="journey-map" ref={journeyRef}>
       <div className="journey-stage" ref={stageRef}>
+        <div className="journey-backdrops" aria-hidden="true">
+          {journeyBackgrounds.map((background, index) => (
+            <Image className="journey-backdrop" data-layer={index === 0 ? "base" : "hidden"}
+              key={background} src={background} alt="" fill sizes="100vw" loading="eager" unoptimized />
+          ))}
+        </div>
         <canvas className="journey-canvas" aria-hidden="true" />
         <div className="journey-shade" aria-hidden="true" />
         {jobs.map((job, index) => (
@@ -129,7 +143,6 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
               <div className="journey-print">
                 <span className="journey-print-outline journey-dither" aria-hidden="true" />
                 <div className="journey-print-picture journey-dither">
-                  <div className="journey-scene journey-print-art" aria-hidden="true" />
                   <div className="journey-avatar" role="img" aria-label={portraitDescriptions[index]} />
                 </div>
               </div>
@@ -184,7 +197,6 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
               </button>
             </div>
             <div className="journey-print journey-opening-poster journey-dither">
-              <div className="journey-scene journey-print-art" aria-hidden="true" />
               <div className="journey-avatar" role="img" aria-label={portraitDescriptions[0]} />
             </div>
           </div>

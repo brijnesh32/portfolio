@@ -8,7 +8,7 @@
   clip-path: inset(50%);
 }
 .journey-stage { --journey-coral: #ff8979; }
-.journey-map:not([data-motion-ready]) :is(.journey-canvas, .journey-shade, .journey-stage-controls, .journey-opening) { display: none; }
+.journey-map:not([data-motion-ready]) :is(.journey-backdrops, .journey-canvas, .journey-shade, .journey-stage-controls, .journey-opening) { display: none; }
 .journey-map:not([data-motion-ready]) .journey-chapter {
   position: relative;
   pointer-events: auto;
@@ -29,19 +29,27 @@
   mask-repeat: repeat;
 }
 
-.journey-canvas, .journey-shade, .journey-chapter, .journey-opening {
+.journey-backdrops, .journey-canvas, .journey-shade, .journey-chapter, .journey-opening {
   position: absolute;
   inset: 0;
 }
 .journey-chapter { pointer-events: none; }
 [data-motion-ready] .journey-stage [data-layer="hidden"] { visibility: hidden; }
+.journey-backdrops { z-index: 0; }
+.journey-backdrop {
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.journey-backdrop[data-layer="incoming"] { z-index: 1; opacity: var(--scene-mix, 0); }
 .journey-canvas {
+  z-index: 1;
   width: 100%;
   height: 100%;
+  opacity: var(--flight-opacity, 0);
   image-rendering: pixelated;
 }
 .journey-shade {
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   background: radial-gradient(ellipse at 13% 95%, rgba(7, 8, 13, 0.88), rgba(7, 8, 13, 0) 65%);
 }
@@ -72,13 +80,11 @@
 .journey-print {
   position: relative;
   width: clamp(102px, min(15vw, 37svh), 235px);
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 1;
   transform: perspective(700px) rotateX(calc(var(--tilt-y, 0) * -7deg)) rotateY(calc(var(--tilt-x, 0) * 9deg)) rotate(var(--print-turn, -2deg));
 }
-.journey-print-art { scale: 1.08; translate: calc(var(--tilt-x, 0) * -4px) calc(var(--tilt-y, 0) * -4px); }
-.journey-print .journey-avatar { translate: calc(var(--tilt-x, 0) * 7px) calc(var(--tilt-y, 0) * 6px); }
 .journey-chapter-copy { translate: calc(var(--tilt-x, 0) * -6px) calc(var(--tilt-y, 0) * -4px); }
-.journey-print-outline, .journey-print-picture, .journey-print-art {
+.journey-print-outline, .journey-print-picture {
   position: absolute;
   inset: 0;
 }
@@ -91,11 +97,6 @@
   --dot: var(--card-image);
   inset: 1px;
   overflow: hidden;
-}
-.journey-print .journey-avatar {
-  inset: auto 8% 8% auto;
-  width: 75%;
-  border: 1px solid var(--item-accent);
 }
 .journey-chapter-copy { max-width: 750px; text-shadow: 0 2px 10px #07080d, 0 1px 3px #07080d; }
 .journey-level-number { --dot: var(--chapter-title); color: var(--journey-coral); opacity: 1; }
