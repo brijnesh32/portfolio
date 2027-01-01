@@ -16,10 +16,10 @@ export function CharacterProfile() {
   return (
     <section className="section about" id="about" aria-labelledby="about-title">
       <div className="container">
-        <div className="section-heading" data-reveal-heading>
+        <header className="display-heading character-profile-heading" data-reveal-heading>
           <p className="label quest-label">Character Profile</p>
           <h2 id="about-title">About me.</h2>
-        </div>
+        </header>
 
         <div className="character-profile">
           <aside className="character-panel character-identity" aria-labelledby="character-name" data-reveal-panel>

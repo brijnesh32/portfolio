@@ -71,7 +71,7 @@ export function SkillCatalog() {
   return (
     <>
       <header className="skill-section-header" data-reveal-heading>
-        <div className="skill-heading-copy">
+        <div className="display-heading skill-heading-copy">
           <p className="label quest-label">Skill Tree</p>
           <h2 id="skills-title">Skills.</h2>
           <p className="section-lede">Select a skill to reveal its logo and see what it does.</p>

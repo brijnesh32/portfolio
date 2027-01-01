@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { CharacterProfile } from "./character-profile";
+import { ExperienceJourney } from "./experience-journey";
 import { PortfolioReveals } from "./portfolio-reveals";
 import { experience, fullName, profile, projects } from "./profile";
 import type { PortfolioProject } from "./profile";
@@ -12,6 +13,7 @@ import { WorkshopIntro } from "./workshop-intro";
 
 const waveform = [9, 16, 12, 25, 35, 19, 29, 39, 24, 14, 28, 19, 12, 7];
 const journey = [...experience].reverse();
+const journeySubtitle = "Internships across education, delivery logistics, and campaign reporting.";
 
 function SectionHeading({ id, label, title, children }: {
   id: string;
@@ -77,8 +79,8 @@ export default function PortfolioPage() {
           <nav className="site-nav" aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
-            <a href="#work">Projects</a>
             <a href="#experience">Experience</a>
+            <a href="#work">Projects</a>
             <a className="button nav-contact" href="#contact">Contact</a>
           </nav>
         </div>
@@ -94,6 +96,15 @@ export default function PortfolioPage() {
           <div className="container">
             <SkillCatalog />
           </div>
+        </section>
+
+        <section className="section experience" id="experience" aria-labelledby="experience-title">
+          <div className="container experience-intro">
+            <SectionHeading id="experience-title" label="Journey Map" title="Experience">
+              {journeySubtitle}
+            </SectionHeading>
+          </div>
+          <ExperienceJourney jobs={journey} subtitle={journeySubtitle} />
         </section>
 
         <section className="section work" id="work" aria-labelledby="work-title">
@@ -127,32 +138,6 @@ export default function PortfolioPage() {
                   />
                 </div>
               </ProjectCard>
-            </div>
-          </div>
-        </section>
-
-        <section className="section experience" id="experience" aria-labelledby="experience-title">
-          <div className="container">
-            <SectionHeading id="experience-title" label="Journey Map" title="Experience">
-              Internships across education, delivery logistics, and campaign reporting.
-            </SectionHeading>
-            <div className="journey-map" data-journey>
-              <div className="journey-rail" aria-hidden="true"><span className="journey-fill" /></div>
-              <ol className="journey-list">
-                {journey.map((job) => (
-                  <li className="journey-stop" key={job.company}>
-                    <article className="panel job-card" data-reveal-panel>
-                      <p className="label job-role">{job.role}</p>
-                      <h3>{job.company}</h3>
-                      <p className="job-term">{job.term}</p>
-                      <TechList items={job.stack} />
-                      <ul className="highlight-list">
-                        {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                      </ul>
-                    </article>
-                  </li>
-                ))}
-              </ol>
             </div>
           </div>
         </section>

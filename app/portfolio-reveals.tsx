@@ -14,8 +14,6 @@ export function PortfolioReveals() {
     media.add("(prefers-reduced-motion: no-preference)", (context) => {
       const headings = content.querySelectorAll<HTMLElement>("[data-reveal-heading]");
       const panels = Array.from(content.querySelectorAll<HTMLElement>("[data-reveal-panel]"));
-      const journey = content.querySelector<HTMLElement>("[data-journey]");
-      const journeyFill = journey?.querySelector<HTMLElement>(".journey-fill");
       const reveal = { y: 0, opacity: 1, duration: 0.62, ease: "power3.out" };
 
       headings.forEach((heading) => {
@@ -34,18 +32,6 @@ export function PortfolioReveals() {
         },
       });
 
-      if (journey && journeyFill) {
-        gsap.to(journeyFill, {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: journey,
-            start: "top 70%",
-            end: "bottom 70%",
-            scrub: 0.6,
-          },
-        });
-      }
     });
 
     return () => media.revert();
