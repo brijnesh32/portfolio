@@ -13,7 +13,7 @@ type Internship = (typeof experience)[number];
 
 const portraitDescriptions = [
   "Pixel-art avatar with a clean-shaven face",
-  "The same pixel-art avatar with a moustache",
+  "The same pixel-art avatar with a thin moustache",
   "The same pixel-art avatar with a moustache and beard",
 ];
 
@@ -44,6 +44,7 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
   const chapterCount = jobs.length;
   journeyBackgrounds.forEach((background) => preload(background, { as: "image" }));
   preload("/journey-portraits.webp", { as: "image" });
+  preload("/journey-moustache.webp", { as: "image" });
   preload("/avatar.webp", { as: "image" });
 
   useEffect(() => {
