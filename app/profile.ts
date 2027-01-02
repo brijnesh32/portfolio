@@ -102,11 +102,11 @@ export const skills: { group: string; items: Skill[] }[] = [
         description: "JavaScript with types that catch mistakes before code runs. I used it for Next.js features and shared data shapes at dMACQ.",
       },
       {
-        id: "javascript", name: "JavaScript", featured: true,
+        id: "javascript", name: "JavaScript",
         description: "The language that makes web interfaces interactive. I used JavaScript to build campaign dashboards at Unicornis AI Solutions.",
       },
       {
-        id: "python", name: "Python", featured: true,
+        id: "python", name: "Python",
         description: "A general-purpose language used for scripting, automation, and backend development. It is the language behind Django.",
       },
       {
@@ -135,7 +135,7 @@ export const skills: { group: string; items: Skill[] }[] = [
         description: "A React framework for routing, server rendering, and full-stack web applications. This portfolio and my dMACQ work use Next.js.",
       },
       {
-        id: "react-native", name: "React Native", icon: "react.svg", featured: true,
+        id: "react-native", name: "React Native", icon: "react.svg",
         description: "A framework for building mobile apps with React. I used it on Truck Hai’s delivery app with live shipment tracking.",
       },
       {
@@ -160,7 +160,7 @@ export const skills: { group: string; items: Skill[] }[] = [
     group: "Backend & data",
     items: [
       {
-        id: "nodejs", name: "Node.js", featured: true,
+        id: "nodejs", name: "Node.js",
         description: "A runtime that runs JavaScript outside the browser. It powers web servers, command-line tools, and build workflows.",
       },
       {
@@ -184,7 +184,7 @@ export const skills: { group: string; items: Skill[] }[] = [
         description: "A managed Azure database designed to distribute and serve application data across regions.",
       },
       {
-        id: "mongodb", name: "MongoDB", featured: true,
+        id: "mongodb", name: "MongoDB",
         description: "A document database that stores data in flexible records. MongoDB was part of the stack for MockTalk AI and its saved feedback.",
       },
       {
@@ -197,11 +197,11 @@ export const skills: { group: string; items: Skill[] }[] = [
     group: "Cloud & tooling",
     items: [
       {
-        id: "azure", name: "Microsoft Azure", featured: true,
+        id: "azure", name: "Microsoft Azure",
         description: "Microsoft’s cloud platform for hosting applications, databases, and other infrastructure.",
       },
       {
-        id: "git", name: "Git", featured: true,
+        id: "git", name: "Git",
         description: "A version-control tool that records changes, supports branches, and lets developers collaborate on the same codebase.",
       },
       {
@@ -209,15 +209,15 @@ export const skills: { group: string; items: Skill[] }[] = [
         description: "A platform for hosting Git repositories, reviewing pull requests, tracking issues, and running automated checks.",
       },
       {
-        id: "docker", name: "Docker", featured: true,
+        id: "docker", name: "Docker",
         description: "A tool that packages an application with its dependencies so it can run consistently across environments.",
       },
       {
-        id: "nx", name: "Nx",
+        id: "nx", name: "Nx", featured: true,
         description: "A build tool for repositories with multiple applications and packages. I worked with Nx on the web and admin applications at dMACQ.",
       },
       {
-        id: "turbopack", name: "Turbopack",
+        id: "turbopack", name: "Turbopack", featured: true,
         description: "The bundler used by this Next.js portfolio to turn application source code into assets the browser can load.",
       },
       {
