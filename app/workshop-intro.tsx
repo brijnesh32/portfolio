@@ -69,7 +69,7 @@ export function WorkshopIntro({ resumeHref }: { resumeHref?: string }) {
           <p className="intro-description">{profile.lede}</p>
           <div className="hero-actions">
             <a className="button" href={resumeHref ?? "#about"} download={resumeHref ? true : undefined}>
-              {resumeHref ? "Download résumé" : "Explore portfolio"}
+              {resumeHref ? "Resume" : "Explore portfolio"}
             </a>
             <a className="button button-ghost" href={`mailto:${profile.email}`}>Email me</a>
           </div>

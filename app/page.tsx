@@ -156,7 +156,7 @@ export default function PortfolioPage() {
                 <a href={profile.linkedin}>LinkedIn</a>
                 <a href={profile.github}>GitHub</a>
                 <a className="contact-phone" href={`tel:${profile.phone.replaceAll(" ", "")}`}>{profile.phone}</a>
-                {resumeHref && <a href={resumeHref} download>Download résumé</a>}
+                {resumeHref && <a href={resumeHref} download>Resume</a>}
               </div>
             </address>
           </div>
