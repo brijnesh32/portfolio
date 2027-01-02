@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { profile } from "./profile";
 import { publicAsset } from "./public-asset";
 
-export function WorkshopIntro() {
+export function WorkshopIntro({ resumeHref }: { resumeHref?: string }) {
   const introRef = useRef<HTMLElement>(null);
   const artRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -68,7 +68,9 @@ export function WorkshopIntro() {
           </h1>
           <p className="intro-description">{profile.lede}</p>
           <div className="hero-actions">
-            <a className="button" href="#about">Explore portfolio</a>
+            <a className="button" href={resumeHref ?? "#about"} download={resumeHref ? true : undefined}>
+              {resumeHref ? "Download résumé" : "Explore portfolio"}
+            </a>
             <a className="button button-ghost" href={`mailto:${profile.email}`}>Email me</a>
           </div>
         </div>

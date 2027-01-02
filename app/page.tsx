@@ -67,6 +67,7 @@ function ProjectCard({ id, project, children }: {
 
 export default function PortfolioPage() {
   const resumeAvailable = existsSync(join(process.cwd(), "public", "resume.pdf"));
+  const resumeHref = resumeAvailable ? publicAsset("/resume.pdf") : undefined;
 
   return (
     <>
@@ -89,7 +90,7 @@ export default function PortfolioPage() {
       </header>
 
       <main id="portfolio-content">
-        <WorkshopIntro />
+        <WorkshopIntro resumeHref={resumeHref} />
 
         <CharacterProfile />
 
@@ -155,7 +156,7 @@ export default function PortfolioPage() {
                 <a href={profile.linkedin}>LinkedIn</a>
                 <a href={profile.github}>GitHub</a>
                 <a className="contact-phone" href={`tel:${profile.phone.replaceAll(" ", "")}`}>{profile.phone}</a>
-                {resumeAvailable && <a href={publicAsset("/resume.pdf")} download>Download résumé</a>}
+                {resumeHref && <a href={resumeHref} download>Download résumé</a>}
               </div>
             </address>
           </div>
