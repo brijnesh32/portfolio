@@ -143,18 +143,19 @@ export default function PortfolioPage() {
         </section>
 
         <section className="section closing" id="contact" aria-labelledby="contact-title">
-          <div className="container">
-            <SectionHeading id="contact-title" label="Join My Party" title="Get in touch">
-              Reach me by email or phone, or connect on LinkedIn and GitHub.
-            </SectionHeading>
+          <div className="closing-visual" aria-hidden="true">
+            <Image src="/contact-night.webp" alt="" fill sizes="100vw" unoptimized />
+          </div>
+          <div className="container closing-content">
+            <h2 id="contact-title" data-reveal-heading>Get in touch.</h2>
             <address className="contact-links" data-reveal-panel>
+              <a className="button contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
               <div className="contact-actions">
-                <a className="button" href={`mailto:${profile.email}`}>{profile.email}</a>
-                <a className="button button-ghost" href={profile.linkedin}>LinkedIn</a>
-                <a className="button button-ghost" href={profile.github}>GitHub</a>
-                {resumeAvailable && <a className="button button-ghost" href="/resume.pdf" download>Download résumé</a>}
+                <a href={profile.linkedin}>LinkedIn</a>
+                <a href={profile.github}>GitHub</a>
+                <a className="contact-phone" href={`tel:${profile.phone.replaceAll(" ", "")}`}>{profile.phone}</a>
+                {resumeAvailable && <a href="/resume.pdf" download>Download résumé</a>}
               </div>
-              <a className="contact-phone" href={`tel:${profile.phone.replaceAll(" ", "")}`}>{profile.phone}</a>
             </address>
           </div>
         </section>
