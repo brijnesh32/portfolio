@@ -377,7 +377,7 @@ a { color: inherit; text-decoration: none; }
 .skill-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
 .skill-logo-filters { position: absolute; }
 .skill-tile .skill-logo { filter: drop-shadow(0 0 2px #8ba1bc); transition: filter 160ms ease-out; }
-.skill-tile .skill-logo[src="/skills/tiptap.png"] { --skill-silhouette: url("#skill-logo-ink"); }
+.skill-tile .skill-logo[src$="/skills/tiptap.png"] { --skill-silhouette: url("#skill-logo-ink"); }
 .skill-tile:not([data-revealed]) .skill-logo {
   filter: var(--skill-silhouette, brightness(0)) drop-shadow(0 1px 0 #687385) drop-shadow(0 -1px 0 #687385) drop-shadow(1px 0 0 #687385) drop-shadow(-1px 0 0 #687385);
 }
@@ -402,11 +402,10 @@ a { color: inherit; text-decoration: none; }
 .journey-avatar {
   position: absolute;
   inset: 0;
-  background: #121525 url("/journey-portraits.webp") left center / 200% 100% no-repeat;
+  background: #121525 center / cover no-repeat;
   image-rendering: pixelated;
 }
-[data-chapter="1"] .journey-avatar { background: #121525 url("/journey-moustache.webp") center / cover no-repeat; }
-[data-chapter="2"] .journey-avatar { background: #121525 url("/avatar.webp") center / cover no-repeat; }
+[data-chapter="0"] .journey-avatar { background-position: left center; background-size: 200% 100%; }
 
 .closing {
   position: relative;

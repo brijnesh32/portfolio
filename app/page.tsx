@@ -7,6 +7,7 @@ import { ExperienceJourney } from "./experience-journey";
 import { PortfolioReveals } from "./portfolio-reveals";
 import { experience, fullName, profile, projects } from "./profile";
 import type { PortfolioProject } from "./profile";
+import { publicAsset } from "./public-asset";
 import { ScrollProgress } from "./scroll-progress";
 import { SkillCatalog } from "./skill-catalog";
 import { WorkshopIntro } from "./workshop-intro";
@@ -130,7 +131,7 @@ export default function PortfolioPage() {
               <ProjectCard id="road-network-title" project={projects.roadNetwork}>
                 <div className="project-visual project-image">
                   <Image
-                    src="/road-network.webp"
+                    src={publicAsset("/road-network.webp")}
                     alt="Pixel-art city map with an amber route highlighted across the street network."
                     fill
                     unoptimized
@@ -144,7 +145,7 @@ export default function PortfolioPage() {
 
         <section className="section closing" id="contact" aria-labelledby="contact-title">
           <div className="closing-visual" aria-hidden="true">
-            <Image src="/contact-night.webp" alt="" fill sizes="100vw" unoptimized />
+            <Image src={publicAsset("/contact-night.webp")} alt="" fill sizes="100vw" unoptimized />
           </div>
           <div className="container closing-content">
             <h2 id="contact-title" data-reveal-heading>Get in touch.</h2>
@@ -154,7 +155,7 @@ export default function PortfolioPage() {
                 <a href={profile.linkedin}>LinkedIn</a>
                 <a href={profile.github}>GitHub</a>
                 <a className="contact-phone" href={`tel:${profile.phone.replaceAll(" ", "")}`}>{profile.phone}</a>
-                {resumeAvailable && <a href="/resume.pdf" download>Download résumé</a>}
+                {resumeAvailable && <a href={publicAsset("/resume.pdf")} download>Download résumé</a>}
               </div>
             </address>
           </div>

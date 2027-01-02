@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { skills, type Skill } from "./profile";
+import { publicAsset } from "./public-asset";
 
 type SkillSelection = { skill: Skill; groupIndex: number };
 
@@ -20,7 +21,7 @@ function SkillLogo({ skill }: { skill: Skill }) {
   return (
     <Image
       className="skill-logo"
-      src={`/skills/${skill.icon ?? `${skill.id}.svg`}`}
+      src={publicAsset(`/skills/${skill.icon ?? `${skill.id}.svg`}`)}
       alt=""
       width={160}
       height={160}

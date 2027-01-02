@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { profile } from "./profile";
+import { publicAsset } from "./public-asset";
 
 export function WorkshopIntro() {
   const introRef = useRef<HTMLElement>(null);
@@ -45,7 +46,7 @@ export function WorkshopIntro() {
       <div className="intro-visual" aria-hidden="true">
         <div className="intro-art" ref={artRef}>
           <Image
-            src="/workshop.webp"
+            src={publicAsset("/workshop.webp")}
             alt=""
             fill
             unoptimized

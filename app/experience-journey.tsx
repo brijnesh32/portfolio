@@ -7,21 +7,30 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { createJourneyRenderer } from "./journey-motion";
 import type { experience } from "./profile";
+import { publicAsset } from "./public-asset";
 import "./journey-motion.css";
 
 type Internship = (typeof experience)[number];
 
-const portraitDescriptions = [
-  "Pixel-art avatar with a clean-shaven face",
-  "The same pixel-art avatar with a thin moustache",
-  "The same pixel-art avatar with a moustache and beard",
+const journeyPortraits = [
+  { src: publicAsset("/journey-portraits.webp"), description: "Pixel-art avatar with a clean-shaven face" },
+  { src: publicAsset("/journey-moustache.webp"), description: "The same pixel-art avatar with a thin moustache" },
+  { src: publicAsset("/avatar.webp"), description: "The same pixel-art avatar with a moustache and beard" },
 ];
 
-const journeyBackgrounds = [
+const journeyBackgrounds = ([
   "/journey-analytics.webp",
   "/journey-logistics.webp",
   "/journey-education.webp",
-];
+] as const).map(publicAsset);
+
+function JourneyAvatar({ index }: { index: number }) {
+  const portrait = journeyPortraits[index] ?? journeyPortraits[0];
+  return (
+    <div className="journey-avatar" role="img" aria-label={portrait.description}
+      style={{ backgroundImage: `url("${portrait.src}")` }} />
+  );
+}
 
 function InternshipDetails({ job }: { job: Internship }) {
   return (
@@ -43,9 +52,7 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
   const [activeChapter, setActiveChapter] = useState<number | null>(null);
   const chapterCount = jobs.length;
   journeyBackgrounds.forEach((background) => preload(background, { as: "image" }));
-  preload("/journey-portraits.webp", { as: "image" });
-  preload("/journey-moustache.webp", { as: "image" });
-  preload("/avatar.webp", { as: "image" });
+  journeyPortraits.forEach(({ src }) => preload(src, { as: "image" }));
 
   useEffect(() => {
     const journey = journeyRef.current;
@@ -144,7 +151,7 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
               <div className="journey-print">
                 <span className="journey-print-outline journey-dither" aria-hidden="true" />
                 <div className="journey-print-picture journey-dither">
-                  <div className="journey-avatar" role="img" aria-label={portraitDescriptions[index]} />
+                  <JourneyAvatar index={index} />
                 </div>
               </div>
               <div className="journey-chapter-copy">
@@ -198,7 +205,7 @@ export function ExperienceJourney({ jobs, subtitle }: { jobs: Internship[]; subt
               </button>
             </div>
             <div className="journey-print journey-opening-poster journey-dither">
-              <div className="journey-avatar" role="img" aria-label={portraitDescriptions[0]} />
+              <JourneyAvatar index={0} />
             </div>
           </div>
         </div>

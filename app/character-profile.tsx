@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
 import { education, experience, fullName, profile, projects, specializations, workflow } from "./profile";
+import { publicAsset } from "./public-asset";
 
 export function CharacterProfile() {
   const avatarAvailable = existsSync(join(process.cwd(), "public", "avatar.webp"));
@@ -30,7 +31,7 @@ export function CharacterProfile() {
             <div className="avatar-frame">
               {avatarAvailable ? (
                   <Image
-                    src="/avatar.webp"
+                    src={publicAsset("/avatar.webp")}
                     alt={`Pixel-art developer avatar for ${fullName}`}
                     fill
                     unoptimized
